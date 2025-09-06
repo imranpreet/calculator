@@ -1,0 +1,145 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100vh;
+    /* Background image with cover and center */
+    background-image: url('hello.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    font-family: Arial, sans-serif;
+    padding-top: 90px; /* Increased from 60px to push calculators lower */
+    margin: 0;
+}
+
+/* Container for both calculators */
+.calc-container {
+    display: flex;
+    gap: 60px;
+    margin-top: 20px; /* Extra push down */
+}
+
+/* Calculator styling */
+.calculator {
+    background: rgba(249, 219, 231, 0.85); /* Translucent pinkish to show background softly */
+    padding: 22px; /* Reduced padding */
+    border-radius: 20px;
+    border: 3px solid #e89bb8; /* Nice pastel border */
+    box-shadow: 8px 8px 20px rgba(0,0,0,0.25), -8px 8px 20px rgba(0,0,0,0.15); /* Softer shadows */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: scale(1.05);
+    /* Slightly smaller calculator */
+}
+
+/* Display */
+.display {
+    background: white;
+    height: 50px; /* Smaller height */
+    width: 100%;
+    text-align: right;
+    font-size: 1.6rem; /* Slightly smaller font */
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+    overflow-x: auto;
+}
+
+/* Button grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 60px); /* Smaller buttons */
+    grid-gap: 10px;
+}
+
+/* Buttons */
+button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.3s ease, color 0.3s ease;
+    user-select: none;
+    outline-offset: 2px;
+}
+
+/* Hover effect for buttons */
+button:hover, button:focus {
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    transform: translateY(-3px);
+}
+
+/* Button pop effect on click */
+button:active {
+    transform: scale(1.12);
+    box-shadow: 0 7px 12px rgba(0,0,0,0.3);
+}
+
+/* Pastel colors */
+.pink   { background: #f9c2d0; color: #600027; }
+.yellow { background: #f9e27c; color: #665500; }
+.green  { background: #a7e6a0; color: #204020; }
+.purple { background: #d2a8f9; color: #4b2e65; }
+.blue   { background: #9cd7f9; color: #204970; }
+
+/* Position dummy calculator a bit lower */
+#dummy-calculator {
+    margin-top: 70px; /* Lower dummy calculator */
+}
+
+/* Special smaller toggle button style */
+button.toggle-btn {
+  width: 50px;           /* fixed width */
+  height: 50px;          /* fixed height for square */
+  padding: 0;
+  font-size: 14px;
+  line-height: 50px;     /* vertically center text */
+  text-align: center;
+  border-radius: 6px;    /* slightly rounded corners */
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+}
+
+/* Hover and focus for toggle button */
+button.toggle-btn:hover, button.toggle-btn:focus {
+  background-color: #e3cef9;
+  color: #3e1c70;
+  box-shadow: 0 0 12px #b293e6;
+  transform: translateY(-2px);
+}
+
+/* Active for toggle button */
+button.toggle-btn:active {
+  background-color: #c4a9f3;
+  box-shadow: inset 0 3px 5px #a78bee;
+  transform: scale(1.05);
+}
+/* Lavender theme for whole body background */
+body.lavender-theme {
+    background-color: plum !important;
+    background-image: none !important; /* Remove background image when lavender toggled */
+    color: #4B0082; /* Optional: dark indigo text */
+    transition: background-color 0.5s ease;
+}
+#calculator h2 {
+    margin: 0 0 20px 0;
+    color: #000000;
+    font-family: Arial, sans-serif;
+    font-weight: 900;
+    font-size: 32px;
+    text-align: left;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    position: relative;
+    top: -10px; /* move it slightly upward */
+}
+

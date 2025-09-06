@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard with Background Video</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Background Video */
+    #bg-video {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1; /* Behind content */
+    }
+
+    /* Dashboard Content */
+    .dashboard {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      text-align: center;
+      color: #ff8fc7; /* Pink color for all text */
+      background: rgba(0,0,0,0.45); /* Dark overlay for readability */
+      padding: 0 20px;
+      text-shadow: 2px 2px 6px rgba(255, 143, 199, 0.7); /* Pink shadow for all text */
+    }
+
+    /* Heading styles */
+    #welcome-heading {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    /* Initially hide each span */
+    #welcome-heading span {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      display: inline-block; /* keep spacing */
+      margin-right: 6px;
+    }
+
+    /* Show class to fade in */
+    #welcome-heading span.show {
+      opacity: 1;
+    }
+
+    /* Paragraph */
+    .dashboard p {
+      font-size: 1.25rem;
+      margin-bottom: 25px;
+      max-width: 480px;
+      color: #eee;
+      text-shadow: 0 0 5px rgba(0,0,0,0.6);
+    }
+
+    /* Button styling */
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background-color: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      user-select: none;
+    }
+    .btn:hover,
+    .btn:focus {
+      background-color: #45a049;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Video -->
+  <video autoplay muted loop playsinline id="bg-video">
+    <source src="https://v1.pinimg.com/videos/mc/720p/68/cc/66/68cc667812c252efad2317c96169db30.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Overlay Content -->
+  <div class="dashboard">
+    <h1 id="welcome-heading">
+      <span>Welcome</span>
+      <span>to</span>
+      <span>your</span>
+      <span>Calculator</span>
+      <span>Dashboard</span>
+    </h1>
+    <p>This is your starting page where you can perform calculations smoothly.</p>
+    <a href="index.html" class="btn" tabindex="0">Get Started</a>
+  </div>
+
+  <script>
+    // Word-by-word fade-in effect for heading
+    window.addEventListener("DOMContentLoaded", () => {
+      const spans = document.querySelectorAll("#welcome-heading span");
+      let index = 0;
+
+      function showNextWord() {
+        if (index < spans.length) {
+          spans[index].classList.add("show");
+          index++;
+          setTimeout(showNextWord, 500);
+        }
+      }
+
+      showNextWord();
+    });
+  </script>
+
+</body>
+</html>
